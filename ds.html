@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DS - Feedback Questionnaire</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #008000, #ffffff, #ffff00); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .header { background-color: #006400; color: white; padding: 30px; border-radius: 5px; margin-bottom: 30px; text-align: center; }
+        .header h1 { font-size: 32px; margin-bottom: 10px; }
+        .header p { font-size: 14px; }
+        .form-group { margin-bottom: 25px; }
+        .question { margin-bottom: 20px; padding: 15px; background: #f9f9f9; border-left: 4px solid #008000; }
+        .question-text { font-weight: bold; margin-bottom: 10px; color: #333; }
+        .likert-scale { display: flex; gap: 10px; flex-wrap: wrap; }
+        .likert-scale label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        .likert-scale input[type="radio"] { cursor: pointer; }
+        @media (max-width: 600px) { .likert-scale { flex-direction: column; flex-wrap: nowrap; gap: 12px; width: 100%; } .likert-scale label { width: 100%; } .button-group { display: flex; flex-direction: column; } button { display: block; width: 100%; margin: 15px 0 !important; } }
+        .essay-section { margin-top: 30px; padding: 20px; background: #f0f0f0; border-left: 4px solid #008000; }
+        .essay-section label { display: block; font-weight: bold; margin-bottom: 10px; color: #333; }
+        .essay-section textarea { width: 100%; padding: 10px; font-family: Arial, sans-serif; border: 1px solid #ccc; border-radius: 5px; }
+        .button-group { margin-top: 30px; text-align: center; }
+        button { padding: 12px 30px; font-size: 16px; background-color: #006400; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 10px; }
+        button:hover { background-color: #004d00; }
+        .footer { text-align: center; margin-top: 30px; font-size: 12px; color: #666; }
+        section { padding: 30px; background: #fafafa; border-radius: 8px; border: 1px solid #e0e0e0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DS</h1>
+            <p>Please rate your experience with the following statements using the Likert scale below.</p>
+        </div>
+        <section>
+        <form id="questionnaireForm">
+            <div class="form-group" style="background: #f0f0f0; padding: 20px; border-radius: 5px; border-left: 4px solid #008000; margin-bottom: 25px;">
+                <h3 style="margin-bottom: 15px; color: #333;">Demographics Information</h3>
+                <div class="form-group">
+                    <label for="ageRange" style="display: block; font-weight: bold; margin-bottom: 8px; color: #333;">Age Range:</label>
+                    <select id="ageRange" name="ageRange" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="">-- Select Age Range --</option>
+                        <option value="Below 18">Below 18</option>
+                        <option value="18-25">18-25</option>
+                        <option value="26-35">26-35</option>
+                        <option value="36-45">36-45</option>
+                        <option value="46-55">46-55</option>
+                        <option value="56-65">56-65</option>
+                        <option value="65+">65+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sex" style="display: block; font-weight: bold; margin-bottom: 8px; color: #333;">Sex:</label>
+                    <select id="sex" name="sex" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="">-- Select Sex --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="status" style="display: block; font-weight: bold; margin-bottom: 8px; color: #333;">Status:</label>
+                    <select id="status" name="status" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="">-- Select Status --</option>
+                        <option value="Patient">Patient</option>
+                        <option value="Relative">Relative</option>
+                        <option value="Visitor">Visitor</option>
+                        <option value="Staff">Staff</option>
+                    </select>
+                </div>
+            </div>
+            <div class="question">
+                <div class="question-text">1. DS</div>
+                <div class="likert-scale">
+                    <label><input type="radio" name="q0" value="1" required> Strongly Disagree</label>
+                    <label><input type="radio" name="q0" value="2"> Disagree</label>
+                    <label><input type="radio" name="q0" value="3"> Neutral</label>
+                    <label><input type="radio" name="q0" value="4"> Agree</label>
+                    <label><input type="radio" name="q0" value="5"> Strongly Agree</label>
+                </div>
+            </div>
+            <div class="essay-section">
+                <label for="essay">Final Comments, Concerns, or Inquiries:</label>
+                <textarea id="essay" name="essay" rows="6" cols="50" placeholder="Please share any additional feedback..."></textarea>
+            </div>
+            <div class="button-group">
+                <button type="submit">Submit Feedback</button>
+                <button type="reset">Clear Form</button>
+            </div>
+        </form>
+        </section>
+        <div class="footer">
+            <p>© 2025 G6_2DMT System. All rights reserved.</p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('questionnaireForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var form = document.getElementById('questionnaireForm');
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            try {
+                var data = {};
+                // collect demographics dropdowns
+                var ageRangeSelect = form.querySelector('[name=ageRange]');
+                if (ageRangeSelect) data['ageRange'] = ageRangeSelect.value;
+                var sexSelect = form.querySelector('[name=sex]');
+                if (sexSelect) data['sex'] = sexSelect.value;
+                var statusSelect = form.querySelector('[name=status]');
+                if (statusSelect) data['status'] = statusSelect.value;
+                // collect radio groups by name
+                var inputs = form.querySelectorAll('input');
+                inputs.forEach(function(inp){
+                    if (inp.type === 'radio' && inp.name) { if (inp.checked) data[inp.name] = inp.value; }
+                });
+                // collect essay if present
+                var essay = form.querySelector('[name=essay]');
+                if (essay) data['essay'] = essay.value;
+                // POST JSON to server
+                fetch('/submit/ds', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+                .then(function(resp){ if (resp.ok) { try { location.replace('/submitted'); } catch (e) { window.location.href = '/submitted'; } } else { alert('Submission failed. Please try again.'); } })
+                .catch(function(err){ alert('Submission error: ' + err); });
+            } catch (ex) { alert('Error preparing submission: ' + ex); }
+        });
+    </script>
+</body>
+</html>
